@@ -1,777 +1,368 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>VHCA Hair Clinic - Premium Hair & Skin Clinic</title>
-    <!-- Google Fonts + Font Awesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Swiper JS for reviews carousel -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <style>
-        /* ========================================
-           🔧 GLOBAL STYLES - CHANGE COLORS HERE
-           ======================================== */
-        :root {
-            --primary-blue: #0a5b8c;      /* CHANGE: Main blue color */
-            --primary-dark: #084c73;      /* CHANGE: Darker blue */
-            --gold-accent: #c8a459;       /* CHANGE: Gold accent color */
-            --gold-light: #f3ecd8;        /* CHANGE: Light gold background */
-            --gray-light: #f8fafc;        /* CHANGE: Light gray background */
-            --gray-border: #e2e8f0;       /* CHANGE: Border color */
-            --text-dark: #1e2a3e;         /* CHANGE: Dark text color */
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #ffffff;
-            color: var(--text-dark);
-            scroll-behavior: smooth;
-            line-height: 1.5;
-        }
-        
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-        
-        /* Navbar Styles */
-        .navbar {
-            background: white;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid var(--gray-border);
-        }
-        
-        .nav-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 0;
-            flex-wrap: wrap;
-        }
-        
-        .logo h1 {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary-blue);
-        }
-        
-        .logo p {
-            font-size: 0.75rem;
-            color: var(--gold-accent);
-            letter-spacing: 1px;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            font-weight: 500;
-            color: var(--text-dark);
-            transition: 0.2s;
-        }
-        
-        .nav-links a:hover {
-            color: var(--gold-accent);
-        }
-        
-        .btn-nav {
-            background: var(--primary-blue);
-            color: white !important;
-            padding: 8px 20px;
-            border-radius: 40px;
-        }
-        
-        /* Button Styles */
-        .btn-primary {
-            background: var(--primary-blue);
-            color: white;
-            border: none;
-            padding: 12px 32px;
-            border-radius: 40px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-        
-        .btn-outline-gold {
-            background: transparent;
-            border: 1.5px solid var(--gold-accent);
-            color: var(--primary-blue);
-            padding: 10px 28px;
-            border-radius: 40px;
-            font-weight: 600;
-            transition: 0.2s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .btn-outline-gold:hover {
-            background: var(--gold-accent);
-            color: white;
-        }
-        
-        /* Hero Section */
-        .hero {
-            padding: 60px 0 80px;
-            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
-        }
-        
-        .hero-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            align-items: center;
-        }
-        
-        .hero-content {
-            flex: 1;
-        }
-        
-        .hero-badge {
-            background: var(--gold-light);
-            color: #8a6e3b;
-            padding: 6px 16px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-        
-        .hero-content h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            line-height: 1.2;
-            color: var(--primary-dark);
-        }
-        
-        .hero-content p {
-            font-size: 1.2rem;
-            margin: 20px 0;
-            color: #334155;
-        }
-        
-        .btn-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 24px;
-        }
-        
-        /* Section Common Styles */
-        section {
-            padding: 70px 0;
-        }
-        
-        .section-title {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            text-align: center;
-            color: var(--primary-dark);
-        }
-        
-        .section-sub {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 48px;
-            color: #475569;
-        }
-        
-        .gold-underline {
-            width: 70px;
-            height: 3px;
-            background: var(--gold-accent);
-            margin: 12px auto 24px;
-            border-radius: 4px;
-        }
-        
-        /* Treatments Grid */
-        .treatments-grid, .whyus-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 32px;
-        }
-        
-        .card {
-            background: white;
-            border-radius: 24px;
-            padding: 28px 20px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
-            transition: all 0.2s;
-            text-align: center;
-            border: 1px solid var(--gray-border);
-        }
-        
-        .card i {
-            font-size: 2.5rem;
-            color: var(--gold-accent);
-            margin-bottom: 20px;
-        }
-        
-        .card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-        }
-        
-        /* Before/After Slider Styles */
-        .transform-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            justify-content: center;
-            margin-top: 30px;
-        }
-        
-        .ba-card {
-            flex: 1;
-            min-width: 280px;
-            background: #ffffff;
-            border-radius: 32px;
-            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
-        
-        .slider-container {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            overflow: hidden;
-            background: #eef2ff;
-        }
-        
-        .compare-img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .img-before {
-            z-index: 1;
-        }
-        
-        .img-after {
-            z-index: 2;
-            width: 50%;
-            border-right: 3px solid var(--gold-accent);
-        }
-        
-        .slider-handle {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 4px;
-            background: var(--gold-accent);
-            z-index: 10;
-            transform: translateX(-50%);
-            cursor: ew-resize;
-        }
-        
-        .handle-icon {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: var(--gold-accent);
-            color: white;
-            border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .ba-labels {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 20px;
-            background: #fef9ef;
-            font-weight: 600;
-        }
-        
-        .story-text {
-            padding: 20px;
-            background: white;
-        }
-        
-        /* Reviews */
-        .reviews-swiper {
-            padding: 30px 0 50px;
-        }
-        
-        .review-card {
-            background: white;
-            border-radius: 32px;
-            padding: 24px;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.06);
-            border: 1px solid #eef2f6;
-        }
-        
-        .stars i {
-            color: #fbbf24;
-        }
-        
-        /* Form Styles */
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        input, select, textarea {
-            width: 100%;
-            padding: 14px 18px;
-            border: 1px solid var(--gray-border);
-            border-radius: 28px;
-            font-family: inherit;
-            outline: none;
-        }
-        
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--gold-accent);
-        }
-        
-        .map-frame {
-            border-radius: 28px;
-            overflow: hidden;
-        }
-        
-        .footer {
-            background: var(--primary-dark);
-            color: #cbd5e1;
-            padding: 40px 0;
-            text-align: center;
-        }
-        
-        /* Floating Buttons */
-        .floating-wa {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #25D366;
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            z-index: 999;
-        }
-        
-        .floating-call {
-            position: fixed;
-            bottom: 30px;
-            left: 30px;
-            background: var(--primary-blue);
-            color: white;
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            z-index: 999;
-        }
-        
-        @media (max-width: 768px) {
-            .hero-content h1 { font-size: 2rem; }
-            .section-title { font-size: 1.8rem; }
-            .nav-flex { flex-direction: column; gap: 12px; }
-        }
-        
-        .faq-item {
-            background: #f8fafc;
-            margin-bottom: 12px;
-            border-radius: 20px;
-            padding: 16px 24px;
-        }
-        
-        .doctor-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--gold-accent);
-        }
-    </style>
-</head>
-<body>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Freight Volumetric & Chargeable Weight Calculator</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons for modern logistics UI -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- ========================================
-     📞 FLOATING BUTTONS - CHANGE PHONE NUMBERS HERE
-     ======================================== -->
-<a href="https://wa.me/919999999999?text=Hello%20VHCA%2C%20I%20want%20to%20book%20a%20consultation" class="floating-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
-<a href="tel:+919999999999" class="floating-call"><i class="fas fa-phone-alt"></i></a>
-
-<!-- ========================================
-     🧭 NAVIGATION BAR - CHANGE MENU ITEMS HERE
-     ======================================== -->
-<div class="navbar">
-    <div class="container nav-flex">
-        <div class="logo">
-            <h1>VHCA Hair Clinic</h1>  <!-- CHANGE: Clinic Name -->
-            <p>Advanced Hair & Skin Solutions</p>  <!-- CHANGE: Tagline -->
-        </div>
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#treatments">Treatments</a>
-            <a href="#gallery">Results</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#contact">Contact</a>
-            <a href="#appointment" class="btn-nav">Book Now</a>
-        </div>
-    </div>
-</div>
-
-<!-- ========================================
-     🏠 HERO SECTION - CHANGE HEADLINE & TEXT HERE
-     ======================================== -->
-<section id="home" class="hero">
-    <div class="container hero-grid">
-        <div class="hero-content">
-            <div class="hero-badge"><i class="fas fa-star-of-life"></i> Premium Hair & Skin Clinic</div>  <!-- CHANGE: Badge Text -->
-            <h1>Advanced Hair & Skin Care Solutions</h1>  <!-- CHANGE: Main Headline -->
-            <p>Trusted Hair Restoration and Skin Care Clinic in Dashrathpuri, New Delhi. Expert care by Dr. Pratima.</p>  <!-- CHANGE: Subtext -->
-            <div class="btn-group">
-                <button class="btn-primary" id="heroBookBtn"><i class="fas fa-calendar-check"></i> Book Appointment</button>
-                <a href="tel:+919999999999" class="btn-outline-gold"><i class="fas fa-phone-alt"></i> Call Now</a>
-                <a href="https://wa.me/919999999999" target="_blank" class="btn-outline-gold"><i class="fab fa-whatsapp"></i> WhatsApp Consultation</a>
-            </div>
-        </div>
-        
-        <!-- ========================================
-             👩‍⚕️ DOCTOR PHOTO - CHANGE IMAGE HERE
-             ======================================== -->
-        <div style="flex:0.8; background:#eef2ff; border-radius: 48px; padding: 20px; text-align:center;">
-            <!-- 🔧 CHANGE: Replace "doctor-photo.jpg" with your actual doctor image file name -->
-            <img src="doctor-photo.jpg" alt="Dr. Pratima" class="doctor-img" onerror="this.src='https://placehold.co/400x400/e2e8f0/0a5b8c?text=Doctor+Photo'">
-            <p style="font-weight: 700; margin-top: 12px;">Dr. Pratima (Director)</p>  <!-- CHANGE: Doctor Name & Title -->
-            <p>15+ Years • 2500+ Happy Patients</p>  <!-- CHANGE: Experience Text -->
-        </div>
-    </div>
-</section>
-
-<!-- ========================================
-     📝 ABOUT SECTION - CHANGE DESCRIPTION HERE
-     ======================================== -->
-<section style="background: var(--gray-light);">
-    <div class="container">
-        <h2 class="section-title">Welcome to VHCA Hair Clinic</h2>  <!-- CHANGE: Section Title -->
-        <div class="gold-underline"></div>
-        <div style="max-width: 880px; margin: 0 auto; text-align: center;">
-            <p style="font-size: 1.2rem;">Led by <strong>Dr. Pratima</strong>, VHCA delivers world-class hair transplant, PRP, Ayurvedic & skin treatments. We focus on patient-centric care, personalized plans, and natural results with empathy & advanced technology.</p>  <!-- CHANGE: About Text -->
-        </div>
-    </div>
-</section>
-
-<!-- ========================================
-     💊 TREATMENTS SECTION - ADD/REMOVE TREATMENTS HERE
-     ======================================== -->
-<section id="treatments">
-    <div class="container">
-        <h2 class="section-title">Our Premium Treatments</h2>
-        <div class="gold-underline"></div>
-        <div class="treatments-grid">
-            <!-- 🔧 CHANGE: Each card is one treatment. Copy/paste to add more -->
-            <div class="card"><i class="fas fa-syringe"></i><h3>Hair Transplant</h3><p>FUE & DHI, natural density</p></div>
-            <div class="card"><i class="fas fa-tint"></i><h3>PRP Therapy</h3><p>Platelet Rich Plasma for regrowth</p></div>
-            <div class="card"><i class="fas fa-leaf"></i><h3>Hair Loss Treatment</h3><p>Medical & laser therapy</p></div>
-            <div class="card"><i class="fas fa-seedling"></i><h3>Hair Regrowth Therapy</h3><p>Growth factors & stimulation</p></div>
-            <div class="card"><i class="fas fa-mortar-board"></i><h3>Ayurvedic Hair Treatment</h3><p>Holistic herbs & oils</p></div>
-            <div class="card"><i class="fas fa-spa"></i><h3>Skin Treatments</h3><p>Acne, glow, anti-aging</p></div>
-        </div>
-    </div>
-</section>
-
-<!-- ========================================
-     ⭐ WHY CHOOSE US - CHANGE POINTS HERE
-     ======================================== -->
-<section style="background: white;">
-    <div class="container">
-        <h2 class="section-title">Why Choose VHCA?</h2>
-        <div class="gold-underline"></div>
-        <div class="whyus-grid">
-            <div class="card"><i class="fas fa-user-tie"></i><h3>Experienced Specialists</h3><p>Dr. Pratima & dedicated team</p></div>
-            <div class="card"><i class="fas fa-chart-line"></i><h3>Personalized Plans</h3><p>Tailored to your needs</p></div>
-            <div class="card"><i class="fas fa-microscope"></i><h3>Advanced Technology</h3><p>State-of-the-art equipment</p></div>
-            <div class="card"><i class="fas fa-rupee-sign"></i><h3>Affordable Care</h3><p>Transparent & fair pricing</p></div>
-            <div class="card"><i class="fas fa-smile"></i><h3>High Satisfaction</h3><p>98% patient recommendation</p></div>
-            <div class="card"><i class="fas fa-eye"></i><h3>Natural Results</h3><p>Undetectable outcomes</p></div>
-        </div>
-    </div>
-</section>
-
-<!-- ========================================
-     📸 BEFORE/AFTER GALLERY - CHANGE IMAGES HERE
-     ======================================== -->
-<section id="gallery" style="background: #fefaf2;">
-    <div class="container">
-        <h2 class="section-title">Real Transformations</h2>
-        <div class="gold-underline"></div>
-        <p class="section-sub">Drag the golden slider to see amazing results</p>
-        <div class="transform-row">
-            
-            <!-- Case 1: Hair Transplant -->
-            <div class="ba-card">
-                <div class="slider-container" id="slider1">
-                    <!-- 🔧 CHANGE: Replace with your Hair Transplant Before/After images -->
-                    <img class="compare-img img-before" src="ht-before.jpg" alt="Before Hair" onerror="this.src='https://placehold.co/600x450/e2e8f0/2c3e50?text=Hair+Before'">
-                    <img class="compare-img img-after" id="afterImg1" src="ht-after.jpg" alt="After Hair" onerror="this.src='https://placehold.co/600x450/d1fae5/0a5b8c?text=Hair+After'">
-                    <div class="slider-handle" id="handle1"><div class="handle-icon"><i class="fas fa-arrows-alt-h"></i></div></div>
-                </div>
-                <div class="ba-labels">
-                    <span>Before: Hair Loss</span>
-                    <span>After: Full Density</span>
-                </div>
-                <div class="story-text">
-                    <strong>🌟 Hair Transplant</strong><br>
-                    Patient regained natural hairline with 3500 grafts.
-                </div>
-            </div>
-
-            <!-- Case 2: PRP Therapy -->
-            <div class="ba-card">
-                <div class="slider-container" id="slider2">
-                    <!-- 🔧 CHANGE: Replace with your PRP Before/After images -->
-                    <img class="compare-img img-before" src="prp-before.jpg" alt="Before PRP" onerror="this.src='https://placehold.co/600x450/fef3c7/78350f?text=PRP+Before'">
-                    <img class="compare-img img-after" id="afterImg2" src="prp-after.jpg" alt="After PRP" onerror="this.src='https://placehold.co/600x450/d9f99d/14532d?text=PRP+After'">
-                    <div class="slider-handle" id="handle2"><div class="handle-icon"><i class="fas fa-arrows-alt-h"></i></div></div>
-                </div>
-                <div class="ba-labels">
-                    <span>Before: Thinning Hair</span>
-                    <span>After: Thicker Hair</span>
-                </div>
-                <div class="story-text">
-                    <strong>✨ PRP Therapy</strong><br>
-                    4 sessions resulted in 70% density improvement.
-                </div>
-            </div>
-
-            <!-- Case 3: Skin Treatment -->
-            <div class="ba-card">
-                <div class="slider-container" id="slider3">
-                    <!-- 🔧 CHANGE: Replace with your Skin Treatment Before/After images -->
-                    <img class="compare-img img-before" src="skin-before.jpg" alt="Before Skin" onerror="this.src='https://placehold.co/600x450/ffe4e6/9f1239?text=Skin+Before'">
-                    <img class="compare-img img-after" id="afterImg3" src="skin-after.jpg" alt="After Skin" onerror="this.src='https://placehold.co/600x450/ccfbf1/0f766e?text=Skin+After'">
-                    <div class="slider-handle" id="handle3"><div class="handle-icon"><i class="fas fa-arrows-alt-h"></i></div></div>
-                </div>
-                <div class="ba-labels">
-                    <span>Before: Acne & Scarring</span>
-                    <span>After: Clear & Glowing</span>
-                </div>
-                <div class="story-text">
-                    <strong>🌸 Skin Rejuvenation</strong><br>
-                    Advanced treatment transformed skin texture.
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ========================================
-     ⭐ REVIEWS SECTION - ADD/REMOVE REVIEWS HERE
-     ======================================== -->
-<section id="reviews">
-    <div class="container">
-        <h2 class="section-title">Patient Reviews ★</h2>
-        <div class="gold-underline"></div>
-        <div style="text-align:center; margin-bottom: 32px;">
-            <span style="background: #c8a45920; padding: 6px 20px; border-radius: 60px; font-weight: 700;"><i class="fas fa-star" style="color:#fbbf24;"></i> 4.9 / 5.0 (250+ Reviews)</span>
-        </div>
-        <div class="swiper reviews-swiper">
-            <div class="swiper-wrapper">
-                <!-- 🔧 CHANGE: Each swiper-slide is one review. Copy to add more -->
-                <div class="swiper-slide"><div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p><strong>Rahul S.</strong></p><p>"Best hair transplant in Dashrathpuri! Results are natural."</p></div></div>
-                <div class="swiper-slide"><div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p><strong>Neha Kapoor</strong></p><p>"PRP therapy worked wonders. Highly recommend VHCA."</p></div></div>
-                <div class="swiper-slide"><div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p><strong>Amit Verma</strong></p><p>"Affordable and advanced technology. Smooth journey."</p></div></div>
-                <div class="swiper-slide"><div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p><strong>Pooja Singh</strong></p><p>"Skin treatment gave me glowing skin. Spotless clinic."</p></div></div>
-            </div>
-            <div class="swiper-pagination"></div>
-        </div>
-    </div>
-</section>
-
-<!-- ========================================
-     📅 APPOINTMENT FORM - FORM SUBMISSION SETUP
-     ======================================== -->
-<section id="appointment">
-    <div class="container">
-        <h2 class="section-title">Request an Appointment</h2>
-        <div class="gold-underline"></div>
-        <div style="max-width: 700px; margin: 0 auto; background: white; border-radius: 48px; padding: 36px; box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);">
-            <form id="appointmentForm">
-                <div class="form-group"><input type="text" id="name" placeholder="Full Name" required></div>
-                <div class="form-group"><input type="tel" id="phone" placeholder="Phone Number" required></div>
-                <div class="form-group">
-                    <select id="treatment">
-                        <option>Hair Transplant</option>
-                        <option>PRP Therapy</option>
-                        <option>Hair Loss Treatment</option>
-                        <option>Hair Regrowth</option>
-                        <option>Ayurvedic Hair Treatment</option>
-                        <option>Skin Care</option>
-                    </select>
-                </div>
-                <div class="form-group"><input type="date" id="date" placeholder="Preferred Date"></div>
-                <div class="form-group"><textarea rows="3" id="message" placeholder="Your message..."></textarea></div>
-                <button type="submit" class="btn-primary" style="width:100%; justify-content:center;"><i class="fas fa-calendar-check"></i> Book Appointment</button>
-                <p id="formStatus" style="margin-top: 15px; font-size: 0.85rem; text-align:center;"></p>
-            </form>
-        </div>
-    </div>
-</section>
-
-<!-- ========================================
-     📍 CONTACT SECTION - CHANGE ADDRESS & MAP HERE
-     ======================================== -->
-<section id="contact" style="background:#ffffff;">
-    <div class="container">
-        <div style="display: flex; flex-wrap: wrap; gap: 40px;">
-            <div style="flex:1;">
-                <h3>📍 Clinic Address</h3>
-                <!-- 🔧 CHANGE: Clinic Address -->
-                <p style="margin:16px 0;">1st Floor, A-7, Main Dabri-Palam Road, Near Shani Mandir, Vaishali Colony, Dashrath Puri, New Delhi - 110045</p>
-                <div class="map-frame">
-                    <!-- 🔧 CHANGE: Google Maps Embed URL -->
-                    <iframe width="100%" height="220" style="border:0; border-radius: 24px;" loading="lazy" src="https://maps.google.com/maps?q=28.5775%2C77.1068&z=15&output=embed"></iframe>
-                </div>
-            </div>
-            <div style="flex:1;">
-                <h3>❓ Frequently Asked Questions</h3>
-                <!-- 🔧 CHANGE: Add/Edit FAQ items here -->
-                <div class="faq-item"><strong>Is hair transplant painful?</strong><br>Minimally invasive, local anesthesia ensures comfort.</div>
-                <div class="faq-item"><strong>When will I see PRP results?</strong><br>Visible improvement in 3-6 months.</div>
-                <div class="faq-item"><strong>Do you offer free consultation?</strong><br>Yes! First assessment is complimentary.</div>
-                <div class="faq-item"><strong>Skin treatments covered?</strong><br>Advanced acne and anti-aging available.</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ========================================
-     📞 FOOTER - CHANGE COPYRIGHT TEXT HERE
-     ======================================== -->
-<footer class="footer">
-    <div class="container">
-        <p>© 2025 VHCA Hair Clinic | Hair Transplant & Skin Specialist Dashrathpuri | <i class="fas fa-phone-alt"></i> +91 9999999999</p>
-        <p style="margin-top: 10px;">*Results may vary. Transformations shown with patient consent.</p>
-    </div>
-</footer>
-
-<!-- ========================================
-     🎯 SCRIPTS - DO NOT CHANGE BELOW THIS LINE
-     ======================================== -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script>
-    // Reviews Carousel
-    new Swiper('.reviews-swiper', {
-        loop: true,
-        slidesPerView: 1,
-        spaceBetween: 20,
-        autoplay: { delay: 3800 },
-        pagination: { el: '.swiper-pagination', clickable: true },
-        breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
-    });
-
-    // Before/After Slider Function
-    function initSlider(containerId, afterImgId, handleId) {
-        const container = document.getElementById(containerId);
-        const afterImg = document.getElementById(afterImgId);
-        const handle = document.getElementById(handleId);
-        if(!container || !afterImg || !handle) return;
-        
-        let isDragging = false;
-        
-        function setPosition(clientX) {
-            const rect = container.getBoundingClientRect();
-            let x = clientX - rect.left;
-            x = Math.min(Math.max(x, 0), rect.width);
-            let percent = (x / rect.width) * 100;
-            percent = Math.min(Math.max(percent, 5), 95);
-            afterImg.style.width = percent + '%';
-            handle.style.left = percent + '%';
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#0f172a'
+            }
+          }
         }
-        
-        function onMove(e) {
-            if (!isDragging) return;
-            const clientX = e.clientX || (e.touches ? e.touches[0].clientX : 0);
-            setPosition(clientX);
-        }
-        
-        function onStart(e) {
-            isDragging = true;
-            e.preventDefault();
-        }
-        
-        function onEnd() {
-            isDragging = false;
-        }
-        
-        handle.addEventListener('mousedown', onStart);
-        handle.addEventListener('touchstart', onStart);
-        document.addEventListener('mousemove', onMove);
-        document.addEventListener('mouseup', onEnd);
-        document.addEventListener('touchmove', onMove);
-        document.addEventListener('touchend', onEnd);
-        
-        afterImg.style.width = '50%';
-        handle.style.left = '50%';
+      }
     }
-    
-    initSlider('slider1', 'afterImg1', 'handle1');
-    initSlider('slider2', 'afterImg2', 'handle2');
-    initSlider('slider3', 'afterImg3', 'handle3');
-    
-    // Form Submission
-    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const name = document.getElementById('name').value;
-        const phone = document.getElementById('phone').value;
-        const statusP = document.getElementById('formStatus');
-        statusP.innerHTML = "Submitting...";
+  </script>
+
+  <style>
+    /* Custom scrollbar for modern feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased font-sans">
+
+  <!-- Header / Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-sky-500 text-white flex items-center justify-center shadow-md">
+          <i class="ph-bold ph-airplane-tilt text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 leading-tight">AirCargoCalc</h1>
+          <p class="text-xs text-slate-500 font-medium">Volumetric & Chargeable Weight Engine</p>
+        </div>
+      </div>
+      
+      <!-- Quick Unit Badge / Formula Info Modal Trigger -->
+      <button onclick="toggleFormulaModal(true)" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+        <i class="ph-duotone ph-info text-base text-brand-600"></i>
+        <span>Formulas & Ratio (1:6000)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Column: Package Configuration & Cargo List (7 Cols) -->
+      <section class="lg:col-span-7 space-y-6">
         
-        setTimeout(() => {
-            statusP.innerHTML = "✅ Appointment request sent! We'll contact you shortly.";
-            document.getElementById('appointmentForm').reset();
-        }, 800);
-    });
-    
-    document.getElementById('heroBookBtn').addEventListener('click', () => {
-        document.getElementById('appointment').scrollIntoView({ behavior: 'smooth' });
-    });
-</script>
-</body>
-</html>
+        <!-- Add Box Form Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+            <div class="flex items-center space-x-2.5">
+              <span class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-sm">
+                <i class="ph-bold ph-package"></i>
+              </span>
+              <h2 class="font-semibold text-slate-900 text-base">Add Cargo Package / Pallet</h2>
+            </div>
+            <span class="text-xs text-slate-400">Step 1: Enter dimensions</span>
+          </div>
+
+          <!-- Unit Selector Tabs -->
+          <div class="mb-5">
+            <label class="block text-xs font-semibold text-slate-600 mb-2 uppercase tracking-wider">Dimension Unit</label>
+            <div class="grid grid-cols-4 gap-2 p-1.5 bg-slate-100/90 rounded-xl">
+              <button type="button" onclick="setDimensionUnit('cm')" id="unit-btn-cm" class="unit-tab active py-2 text-xs font-semibold rounded-lg transition-all text-brand-700 bg-white shadow-sm flex items-center justify-center space-x-1">
+                <span>Centimeters</span> <span class="text-[10px] opacity-75">(cm)</span>
+              </button>
+              <button type="button" onclick="setDimensionUnit('in')" id="unit-btn-in" class="unit-tab py-2 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center space-x-1">
+                <span>Inches</span> <span class="text-[10px] opacity-75">(in)</span>
+              </button>
+              <button type="button" onclick="setDimensionUnit('m')" id="unit-btn-m" class="unit-tab py-2 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center space-x-1">
+                <span>Meters</span> <span class="text-[10px] opacity-75">(m)</span>
+              </button>
+              <button type="button" onclick="setDimensionUnit('ft')" id="unit-btn-ft" class="unit-tab py-2 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center space-x-1">
+                <span>Feet</span> <span class="text-[10px] opacity-75">(ft)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Input Fields Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+            <div>
+              <label for="input-length" class="block text-xs font-medium text-slate-600 mb-1.5 flex items-center justify-between">
+                <span>Length (L)</span>
+                <span class="text-slate-400 unit-label-text">cm</span>
+              </label>
+              <input type="number" step="any" min="0" id="input-length" placeholder="e.g. 50" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition text-sm text-slate-900 font-medium">
+            </div>
+            <div>
+              <label for="input-width" class="block text-xs font-medium text-slate-600 mb-1.5 flex items-center justify-between">
+                <span>Width / Breath (B)</span>
+                <span class="text-slate-400 unit-label-text">cm</span>
+              </label>
+              <input type="number" step="any" min="0" id="input-width" placeholder="e.g. 40" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition text-sm text-slate-900 font-medium">
+            </div>
+            <div>
+              <label for="input-height" class="block text-xs font-medium text-slate-600 mb-1.5 flex items-center justify-between">
+                <span>Height (H)</span>
+                <span class="text-slate-400 unit-label-text">cm</span>
+              </label>
+              <input type="number" step="any" min="0" id="input-height" placeholder="e.g. 30" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition text-sm text-slate-900 font-medium">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div>
+              <label for="input-quantity" class="block text-xs font-medium text-slate-600 mb-1.5">Quantity (Units / Boxes)</label>
+              <div class="relative flex items-center">
+                <input type="number" min="1" value="1" id="input-quantity" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition text-sm text-slate-900 font-medium pr-10">
+                <div class="absolute right-3 text-slate-400 text-xs font-medium">pcs</div>
+              </div>
+            </div>
+            <div>
+              <label for="input-actual-weight" class="block text-xs font-medium text-slate-600 mb-1.5 flex items-center justify-between">
+                <span>Actual Gross Wt. per item</span>
+                <span class="text-slate-400">kg</span>
+              </label>
+              <div class="relative flex items-center">
+                <input type="number" step="any" min="0" id="input-actual-weight" placeholder="e.g. 10.5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition text-sm text-slate-900 font-medium pr-10">
+                <div class="absolute right-3 text-slate-400 text-xs font-medium">kg</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formula indicator -->
+          <div class="p-3 bg-slate-50 border border-slate-200/80 rounded-xl mb-5 flex items-center justify-between text-xs text-slate-600">
+            <span class="flex items-center space-x-2">
+              <i class="ph-bold ph-function text-brand-600"></i>
+              <span>Active Rule:</span>
+            </span>
+            <code id="formula-preview-badge" class="font-mono text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200/60 font-semibold">
+              L * B * H / 6000
+            </code>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center space-x-3">
+            <button type="button" onclick="addCargoItem()" class="flex-1 bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition flex items-center justify-center space-x-2">
+              <i class="ph-bold ph-plus-circle text-lg"></i>
+              <span>Add to Cargo Manifest</span>
+            </button>
+            <button type="button" onclick="clearInputForm()" class="px-4 py-2.5 border border-slate-200 hover:bg-slate-50 text-slate-600 rounded-xl font-medium text-sm transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Cargo Manifest Table Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div class="flex items-center space-x-2">
+              <i class="ph-duotone ph-list-numbers text-lg text-brand-600"></i>
+              <h3 class="font-semibold text-slate-900 text-sm">Cargo Manifest (<span id="items-count-badge">0</span> items)</h3>
+            </div>
+            <button onclick="clearAllItems()" id="btn-clear-all" class="text-xs text-rose-600 hover:text-rose-700 font-semibold hover:underline hidden">
+              Remove All
+            </button>
+          </div>
+
+          <!-- Table Container with horizontal scroll -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold uppercase tracking-wider">
+                  <th class="py-3 px-4">#</th>
+                  <th class="py-3 px-4">Dimensions</th>
+                  <th class="py-3 px-4">Qty</th>
+                  <th class="py-3 px-4">Gross Wt (Total)</th>
+                  <th class="py-3 px-4">Volumetric Wt</th>
+                  <th class="py-3 px-4">Volume (CBM)</th>
+                  <th class="py-3 px-4 text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="cargo-table-body" class="divide-y divide-slate-100 text-slate-700">
+                <!-- Dynamic items rendered here -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="cargo-empty-state" class="py-12 px-4 text-center">
+            <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-3 text-slate-400">
+              <i class="ph-duotone ph-airplane-in-flight text-3xl"></i>
+            </div>
+            <h4 class="text-sm font-semibold text-slate-700">No Cargo Items Added</h4>
+            <p class="text-xs text-slate-400 max-w-xs mx-auto mt-1">Enter package dimensions and click "Add to Cargo Manifest" to calculate.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Final Summary, Freight Cost & Comparison (5 Cols) -->
+      <section class="lg:col-span-5 space-y-6">
+        
+        <!-- Chargeable Weight Master Card -->
+        <div class="bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
+          <!-- Subtle background circle -->
+          <div class="absolute -right-8 -top-8 w-40 h-40 bg-brand-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold tracking-wider text-brand-300 uppercase flex items-center space-x-1.5">
+              <i class="ph-fill ph-scales text-base"></i>
+              <span>Final Air Cargo Billing</span>
+            </span>
+            <span id="billing-indicator" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              Awaiting Items
+            </span>
+          </div>
+
+          <div class="mb-5">
+            <p class="text-slate-400 text-xs font-medium">Chargeable Weight</p>
+            <div class="flex items-baseline space-x-2 mt-1">
+              <span id="summary-chargeable-wt" class="text-4xl font-extrabold text-white tracking-tight">0.00</span>
+              <span class="text-lg font-semibold text-slate-400">kg</span>
+            </div>
+            <p id="chargeable-explanation" class="text-xs text-slate-400 mt-2">
+              Air freight chargeable weight is based on whichever is higher between actual gross weight and volumetric weight.
+            </p>
+          </div>
+
+          <!-- Comparison Meters -->
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-800">
+            <div class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
+              <div class="text-[11px] text-slate-400 font-medium mb-1 flex items-center justify-between">
+                <span>Volumetric Wt</span>
+                <i class="ph-bold ph-cube text-sky-400"></i>
+              </div>
+              <div class="text-lg font-bold text-slate-100">
+                <span id="summary-vol-wt">0.00</span> <span class="text-xs font-normal text-slate-400">kg</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
+              <div class="text-[11px] text-slate-400 font-medium mb-1 flex items-center justify-between">
+                <span>Actual Gross Wt</span>
+                <i class="ph-bold ph-barbell text-amber-400"></i>
+              </div>
+              <div class="text-lg font-bold text-slate-100">
+                <span id="summary-actual-wt">0.00</span> <span class="text-xs font-normal text-slate-400">kg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Freight Totals & CBM -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="font-semibold text-slate-900 text-sm mb-4 flex items-center space-x-2">
+            <i class="ph-bold ph-chart-pie-slice text-brand-600"></i>
+            <span>Shipment Metrics</span>
+          </h3>
+
+          <dl class="space-y-3 text-sm">
+            <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+              <dt class="text-slate-500 text-xs">Total Quantity / Pieces</dt>
+              <dd id="summary-total-pieces" class="font-bold text-slate-800">0 pcs</dd>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+              <dt class="text-slate-500 text-xs">Total Volume (CBM)</dt>
+              <dd class="font-bold text-slate-800"><span id="summary-cbm">0.000</span> m³</dd>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+              <dt class="text-slate-500 text-xs">Density (kg/m³)</dt>
+              <dd class="font-bold text-slate-800"><span id="summary-density">0.00</span> kg/m³</dd>
+            </div>
+            <div class="flex items-center justify-between py-1.5">
+              <dt class="text-slate-500 text-xs">IATA Volumetric Factor</dt>
+              <dd class="font-bold text-brand-700 text-xs">1:6000 (167 kg / m³)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Cost Estimator Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-slate-900 text-sm flex items-center space-x-2">
+              <i class="ph-bold ph-currency-dollar text-emerald-600"></i>
+              <span>Air Freight Cost Estimator</span>
+            </h3>
+            <span class="text-[11px] text-slate-400 font-medium">Optional</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div>
+              <label for="currency-select" class="block text-xs font-medium text-slate-600 mb-1">Currency</label>
+              <select id="currency-select" onchange="calculateFreightCost()" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/20 focus:outline-none">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="INR">INR (₹)</option>
+                <option value="AED">AED (AED)</option>
+                <option value="CAD">CAD ($)</option>
+              </select>
+            </div>
+            <div>
+              <label for="rate-per-kg" class="block text-xs font-medium text-slate-600 mb-1">Rate per Kg</label>
+              <div class="relative">
+                <input type="number" step="any" min="0" id="rate-per-kg" oninput="calculateFreightCost()" placeholder="0.00" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/20 focus:outline-none pr-8">
+                <span class="currency-symbol absolute right-3 top-2.5 text-xs text-slate-400 font-medium">$</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Shipping Cost Output -->
+          <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/60 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-medium text-emerald-800">Estimated Freight Charge</span>
+              <p class="text-[11px] text-emerald-600">Rate × Chargeable Weight</p>
+            </div>
+            <div class="text-right">
+              <span id="estimated-cost-text" class="text-2xl font-black text-emerald-800">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Formula Details Modal -->
+  <div id="formula-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white max-w-lg w-full rounded-2xl shadow-2xl border border-slate-100 overflow-hidden transform transition-all p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+        <h3 class="font-bold text-slate-900 text-base flex items-center space-x-2">
+          <i class="ph-bold ph-calculator text-brand-600"></i>
+          <span>Air Freight Formulas In Use</span>
+        </h3>
+        <button onclick="toggleFormulaModal(false)" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <i class="ph
